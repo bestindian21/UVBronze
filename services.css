@@ -122,8 +122,34 @@
   color: rgba(255,255,255,0.5); font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
 }
 @media (max-width: 768px) {
-  .services-hero-inner { padding: 120px 24px 80px; }
-  .services-hero-overlay { background: linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, rgba(5,5,5,0.75) 100%); }
+  .services-hero-overlay {
+    background: linear-gradient(
+      to bottom,
+      rgba(0,0,0,0.2) 0%,
+      rgba(0,0,0,0.35) 40%,
+      rgba(5,5,5,0.82) 72%,
+      rgba(5,5,5,0.96) 100%
+    );
+  }
+  .services-hero-inner {
+    padding: 0 20px 90px;
+    justify-content: center;
+    align-items: flex-end;
+  }
+  .page-hero-content { max-width: 100%; text-align: center; }
+  .page-hero-content .section-label { display: block; text-align: center; }
+  .page-hero-content .divider { margin: 14px auto; }
+  .services-hero-headline { font-size: clamp(28px, 8vw, 50px); margin-bottom: 14px; }
+  .services-hero-sub { font-size: 14px; margin-bottom: 0; }
+  .services-hero .scroll-indicator { display: none; }
+}
+@media (max-width: 480px) {
+  .services-hero-headline { font-size: clamp(24px, 9vw, 40px); }
+  .services-hero-inner { padding: 0 16px 72px; }
+}
+@media (max-width: 375px) {
+  .services-hero-headline { font-size: 24px; }
+  .services-hero-sub { font-size: 13px; }
 }
 
 
