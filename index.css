@@ -626,10 +626,9 @@
 @media (max-width: 768px) {
   /* Lock to exactly the visible screen so background doesn't over-stretch */
   .photo-hero {
-    height: 100vh;
-    height: 100dvh;
-    min-height: 580px;
-    max-height: 900px;
+    height: 75vh;
+    min-height: 520px;
+    max-height: 750px;
   }
   /* Couples are center-right — anchor from top so faces show, not cropped waist */
   .photo-hero-bg {
@@ -688,7 +687,7 @@
 }
 
 @media (max-width: 480px) {
-  .photo-hero { min-height: 560px; }
+  .photo-hero { height: 72vh; min-height: 500px; max-height: 700px; }
   .photo-hero-bg { background-position: 55% top; }
   .photo-hero-inner { padding: 0 18px 48px; }
   .photo-hero-headline { font-size: clamp(24px, 8vw, 36px); }
@@ -702,7 +701,7 @@
 }
 
 @media (max-width: 375px) {
-  .photo-hero { min-height: 520px; }
+  .photo-hero { height: 70vh; min-height: 480px; max-height: 650px; }
   .photo-hero-bg { background-position: 50% top; }
   .photo-hero-headline { font-size: 24px; }
   .hero-stats { gap: 10px; padding: 8px 10px; }

@@ -185,10 +185,9 @@
 @media (max-width: 768px) {
   /* Lock hero to exactly the visible screen — no taller, so image doesn't over-stretch */
   .contact-hero {
-    height: 100vh;
-    height: 100dvh;
-    min-height: 580px;
-    max-height: 900px;
+    height: 75vh;
+    min-height: 520px;
+    max-height: 750px;
   }
   /* Anchor image from the top so we see the model's face, not a zoomed torso */
   .contact-hero-bg {
@@ -228,7 +227,7 @@
 }
 
 @media (max-width: 480px) {
-  .contact-hero { min-height: 560px; }
+  .contact-hero { height: 72vh; min-height: 500px; max-height: 700px; }
   .contact-hero-inner { padding: 0 18px 48px; }
   .contact-hero-headline { font-size: clamp(24px, 8vw, 36px); }
   .contact-hero-sub { font-size: 13px; }
@@ -240,7 +239,7 @@
 }
 
 @media (max-width: 375px) {
-  .contact-hero { min-height: 520px; }
+  .contact-hero { height: 70vh; min-height: 480px; max-height: 650px; }
   .contact-hero-headline { font-size: 24px; }
   .contact-hero-text .hero-badge { font-size: 10px; letter-spacing: 1px; }
 }
