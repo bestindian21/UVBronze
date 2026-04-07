@@ -624,46 +624,53 @@
 
 /* ===== HERO MOBILE ===== */
 @media (max-width: 768px) {
+  /* Lock to exactly the visible screen so background doesn't over-stretch */
   .photo-hero {
-    min-height: 100svh;
-    min-height: 100vh;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 580px;
+    max-height: 900px;
   }
-  /* Anchor image to top on portrait so faces show */
+  /* Couples are center-right — anchor from top so faces show, not cropped waist */
   .photo-hero-bg {
-    background-position: 70% top;
+    background-position: 60% top;
+    background-size: cover;
   }
+  /* Top clear, bottom dark — text readable, photo visible above */
   .photo-hero-overlay {
     background: linear-gradient(
       to bottom,
-      rgba(0,0,0,0.15) 0%,
-      rgba(0,0,0,0.25) 35%,
-      rgba(5,5,5,0.78) 65%,
-      rgba(5,5,5,0.97) 100%
+      rgba(0,0,0,0.08) 0%,
+      rgba(0,0,0,0.15) 30%,
+      rgba(5,5,5,0.70) 60%,
+      rgba(5,5,5,0.96) 100%
     );
   }
+  /* All content pinned to the bottom */
   .photo-hero-inner {
-    min-height: 100svh;
-    min-height: 100vh;
-    padding: 0 20px 80px;
-    justify-content: center;
-    align-items: flex-end;
+    height: 100%;
+    min-height: unset;
+    padding: 0 24px 56px;
+    justify-content: flex-end;
+    align-items: center;
   }
   .photo-hero-text {
     width: 100%;
     margin-right: 0;
     text-align: center;
   }
-  .photo-hero-headline { font-size: clamp(26px, 7.5vw, 46px); margin-bottom: 12px; }
-  .photo-hero-sub { font-size: 14px; margin-bottom: 18px; }
-  .hero-badge { font-size: 10px; padding: 6px 14px; margin-bottom: 12px; }
-  .hero-logo { height: 36px; margin: 0 auto 12px; }
-  .hero-actions { justify-content: center; gap: 12px; margin-bottom: 16px; }
+  .photo-hero-top-fade { height: 100px; }
+  .photo-hero-headline { font-size: clamp(28px, 7vw, 44px); margin-bottom: 10px; }
+  .photo-hero-sub { font-size: 14px; line-height: 1.6; margin-bottom: 16px; }
+  .hero-badge { font-size: 11px; padding: 6px 16px; margin-bottom: 10px; }
+  .hero-logo { height: 38px; margin: 0 auto 10px; }
+  .hero-actions { justify-content: center; gap: 12px; margin-bottom: 14px; }
   .hero-actions .btn-primary,
   .hero-actions .btn-outline-light { font-size: 13px; padding: 10px 20px; }
   .hero-stats {
     display: inline-flex;
     justify-content: center;
-    gap: 20px;
+    gap: 18px;
     padding: 10px 18px;
     flex-wrap: nowrap;
   }
@@ -681,9 +688,10 @@
 }
 
 @media (max-width: 480px) {
-  .photo-hero-bg { background-position: 65% top; }
-  .photo-hero-inner { padding: 0 16px 64px; }
-  .photo-hero-headline { font-size: clamp(22px, 8.5vw, 38px); }
+  .photo-hero { min-height: 560px; }
+  .photo-hero-bg { background-position: 55% top; }
+  .photo-hero-inner { padding: 0 18px 48px; }
+  .photo-hero-headline { font-size: clamp(24px, 8vw, 36px); }
   .hero-stats { gap: 14px; padding: 8px 14px; }
   .stat-num { font-size: 18px; }
   .stat-label { font-size: 8px; letter-spacing: 1px; }
@@ -694,11 +702,13 @@
 }
 
 @media (max-width: 375px) {
-  .photo-hero-bg { background-position: 60% top; }
-  .photo-hero-headline { font-size: 22px; }
+  .photo-hero { min-height: 520px; }
+  .photo-hero-bg { background-position: 50% top; }
+  .photo-hero-headline { font-size: 24px; }
   .hero-stats { gap: 10px; padding: 8px 10px; }
   .stat-num { font-size: 17px; }
-  .hero-actions { flex-direction: column; align-items: center; }
+  .hero-logo { height: 32px; }
+  .hero-actions { flex-direction: column; align-items: stretch; }
   .hero-actions .btn-primary,
-  .hero-actions .btn-outline-light { width: 100%; justify-content: center; }
+  .hero-actions .btn-outline-light { width: 100%; justify-content: center; text-align: center; }
 }

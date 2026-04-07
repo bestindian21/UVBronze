@@ -67,11 +67,6 @@
   display: flex; flex-direction: column; align-items: center; gap: 8px;
   color: rgba(255,255,255,0.5); font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
 }
-@media (max-width: 768px) {
-  .contact-hero-inner { padding: 120px 24px 80px; justify-content: flex-start; }
-  .contact-hero-text { width: 100%; margin-right: 0; }
-  .contact-hero-overlay { background: linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, rgba(5,5,5,0.75) 100%); }
-}
 
 /* CONTACT MAIN */
 .contact-main { background: var(--bg); }
@@ -183,52 +178,69 @@
 /* ===== RESPONSIVE ===== */
 @media (max-width: 900px) {
   .contact-grid { grid-template-columns: 1fr; gap: 56px; }
+  .contact-cta-inner { flex-direction: column; text-align: center; align-items: center; }
+  .contact-cta-inner h3, .contact-cta-inner p { flex: unset; text-align: center; }
 }
+
 @media (max-width: 768px) {
+  /* Lock hero to exactly the visible screen — no taller, so image doesn't over-stretch */
   .contact-hero {
-    min-height: 100svh;
-    min-height: 100vh;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 580px;
+    max-height: 900px;
   }
+  /* Anchor image from the top so we see the model's face, not a zoomed torso */
   .contact-hero-bg {
     background-position: center top;
+    background-size: cover;
   }
+  /* Strong bottom-up dark so text is always readable */
   .contact-hero-overlay {
     background: linear-gradient(
       to bottom,
-      rgba(0,0,0,0.15) 0%,
-      rgba(0,0,0,0.25) 35%,
-      rgba(5,5,5,0.78) 65%,
-      rgba(5,5,5,0.97) 100%
+      rgba(0,0,0,0.08) 0%,
+      rgba(0,0,0,0.15) 30%,
+      rgba(5,5,5,0.70) 60%,
+      rgba(5,5,5,0.96) 100%
     );
   }
+  /* Content sits in the bottom third — photo shows in the top two-thirds */
   .contact-hero-inner {
-    min-height: 100svh;
-    min-height: 100vh;
-    padding: 0 20px 72px;
-    justify-content: center;
-    align-items: flex-end;
+    height: 100%;
+    min-height: unset;
+    padding: 0 24px 56px;
+    justify-content: flex-end;
+    align-items: center;
   }
   .contact-hero-text {
     width: 100%;
     max-width: 100%;
     text-align: center;
   }
-  .contact-hero-text .hero-badge { font-size: 10px; padding: 6px 14px; }
+  .contact-hero-text .hero-badge { font-size: 11px; padding: 6px 16px; margin-bottom: 10px; }
   .contact-hero-text .divider { margin: 12px auto; }
-  .contact-hero-headline { font-size: clamp(26px, 7.5vw, 46px); margin-bottom: 12px; }
-  .contact-hero-sub { font-size: 14px; margin-bottom: 18px; }
+  .contact-hero-headline { font-size: clamp(28px, 7vw, 44px); margin-bottom: 10px; }
+  .contact-hero-sub { font-size: 14px; line-height: 1.6; margin-bottom: 18px; }
   .contact-hero-text .hero-actions { justify-content: center; gap: 12px; flex-wrap: wrap; }
   .contact-hero .scroll-indicator { display: none; }
+  .contact-hero-top-fade { height: 100px; }
 }
+
 @media (max-width: 480px) {
-  .contact-hero-bg { background-position: 40% top; }
-  .contact-hero-headline { font-size: clamp(22px, 8.5vw, 36px); }
-  .contact-hero-inner { padding: 0 16px 60px; }
-  .contact-hero-text .hero-actions { flex-direction: column; align-items: center; }
-  .contact-hero-text .hero-actions .btn-primary,
-  .contact-hero-text .hero-actions .btn-outline-light { width: 100%; justify-content: center; font-size: 13px; }
-}
-@media (max-width: 375px) {
-  .contact-hero-headline { font-size: 22px; }
+  .contact-hero { min-height: 560px; }
+  .contact-hero-inner { padding: 0 18px 48px; }
+  .contact-hero-headline { font-size: clamp(24px, 8vw, 36px); }
   .contact-hero-sub { font-size: 13px; }
+  .contact-hero-text .hero-actions { flex-direction: column; align-items: stretch; }
+  .contact-hero-text .hero-actions .btn-primary,
+  .contact-hero-text .hero-actions .btn-outline-light {
+    width: 100%; justify-content: center; text-align: center;
+  }
+}
+
+@media (max-width: 375px) {
+  .contact-hero { min-height: 520px; }
+  .contact-hero-headline { font-size: 24px; }
+  .contact-hero-text .hero-badge { font-size: 10px; letter-spacing: 1px; }
 }
